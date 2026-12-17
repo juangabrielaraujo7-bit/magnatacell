@@ -99,3 +99,6 @@ input::placeholder{color:#777}
 .hero .hero-art .hero-iphone{clip-path:none;object-fit:contain}.service-grid .service-image{overflow:visible}
 @media(max-width:900px){.logo .brand-logo{width:45px;height:52px}}
 @media(max-width:600px){.logo{display:flex;width:auto;gap:7px;min-width:0}.logo .brand-logo{width:38px;height:47px;flex:none}.brand-name{font-size:16px}.topbar{height:76px}.nav-strip nav:not(.open){display:none}.floating-wa{background:linear-gradient(120deg,#ae7700,#ffd436,#fff2a0,#d49c00)}}
+
+/* Os controles e o gesto substituem a barra, que não representa um fim. */
+.service-grid{scrollbar-width:none}.service-grid::-webkit-scrollbar{display:none}

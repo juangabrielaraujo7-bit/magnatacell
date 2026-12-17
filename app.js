@@ -17,25 +17,57 @@ const serviceRail = document.querySelector('#service-grid');
 serviceRail.insertAdjacentHTML('afterend', `<div class="service-controls" role="group" aria-label="Navegar pelos serviços"><button type="button" class="service-prev" aria-label="Serviços anteriores" aria-controls="service-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" class="service-next" aria-label="Próximos serviços" aria-controls="service-grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button></div>`);
 const servicePrev = document.querySelector('.service-prev');
 const serviceNext = document.querySelector('.service-next');
-const updateServiceControls = () => {
-  servicePrev.disabled = serviceRail.scrollLeft <= 2;
-  serviceNext.disabled = serviceRail.scrollLeft >= serviceRail.scrollWidth - serviceRail.clientWidth - 2;
+// Three copies let touch, mouse and arrow navigation cross either end naturally.
+const originalServices = [...serviceRail.children];
+const makeCopies = () => originalServices.map(card => {
+  const copy = card.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.tabIndex = -1;
+  return copy;
+});
+serviceRail.prepend(...makeCopies());
+serviceRail.append(...makeCopies());
+const firstOriginal = originalServices[0];
+const firstTrailingCopy = serviceRail.children[originalServices.length * 2];
+const railPosition = element => element.getBoundingClientRect().left - serviceRail.getBoundingClientRect().left + serviceRail.scrollLeft;
+const jumpTo = left => {
+  const snap = serviceRail.style.scrollSnapType;
+  serviceRail.style.scrollSnapType = 'none';
+  serviceRail.scrollTo({left, behavior: 'instant'});
+  requestAnimationFrame(() => { serviceRail.style.scrollSnapType = snap; });
+};
+const wrapServices = () => {
+  const start = railPosition(firstOriginal);
+  const length = railPosition(firstTrailingCopy) - start;
+  if (!length) return;
+  if (serviceRail.scrollLeft < start - 1) jumpTo(serviceRail.scrollLeft + length);
+  else if (serviceRail.scrollLeft >= start + length - 1) jumpTo(serviceRail.scrollLeft - length);
 };
 const moveServices = direction => {
-  const card = serviceRail.querySelector('.service');
-  const step = card.getBoundingClientRect().width + parseFloat(getComputedStyle(serviceRail).columnGap);
+  const step = originalServices[0].getBoundingClientRect().width + parseFloat(getComputedStyle(serviceRail).columnGap);
   serviceRail.scrollBy({left: direction * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 };
 servicePrev.addEventListener('click', () => moveServices(-1));
 serviceNext.addEventListener('click', () => moveServices(1));
-serviceRail.addEventListener('scroll', updateServiceControls, {passive: true});
+let scrollTimer;
+serviceRail.addEventListener('scroll', () => {
+  clearTimeout(scrollTimer);
+  scrollTimer = setTimeout(wrapServices, 120);
+}, {passive: true});
 serviceRail.addEventListener('keydown', event => {
   if (event.target !== serviceRail || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
   event.preventDefault();
   moveServices(event.key === 'ArrowRight' ? 1 : -1);
 });
-new ResizeObserver(updateServiceControls).observe(serviceRail);
-updateServiceControls();
+let previousWidth = 0;
+new ResizeObserver(() => {
+  const width = serviceRail.clientWidth;
+  if (width && width !== previousWidth) {
+    previousWidth = width;
+    jumpTo(railPosition(firstOriginal));
+  }
+}).observe(serviceRail);
+requestAnimationFrame(() => jumpTo(railPosition(firstOriginal)));
 
 document.querySelector('#brand-grid').innerHTML = [
   ['iphone', 'iPhone'], ['samsung', 'Samsung'], ['motorola', 'Motorola'], ['xiaomi', 'Xiaomi'], ['outras', 'Outras marcas']
