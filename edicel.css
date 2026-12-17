@@ -88,3 +88,14 @@ input::placeholder{color:#777}
 @media(max-width:600px){.logo{width:auto;gap:6px}.brand-logo{width:36px;height:44px}.brand-name{font-size:16px;letter-spacing:-.5px}.brand-name small{font-size:5px;letter-spacing:.8px}.hero-panel{background:linear-gradient(135deg,#101010,#292720 70%,#514731)}.services-section{background:linear-gradient(145deg,#111,#383124)}.floating-wa{background:linear-gradient(125deg,#ad873b,#f3df9e,#c49b4c)}.storefront{height:270px}}
 /* Frisos de prata escovada complementam os pontos dourados. */
 .nav-strip{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#777,#f5f5f5,#a5a5a5,#fafafa,#777) 1}.map,.form-card{border:1px solid #c3c3c3;box-shadow:inset 0 1px #fff,0 7px 0 -3px #aaa}.brand-logo{filter:drop-shadow(0 2px 3px #0008)}
+
+/* Ouro polido e correções de enquadramento. */
+:root{--accent:#e8b51d;--orange:#e8b51d;--blue:#d9a409}
+.logo{display:flex;align-items:center;flex-shrink:0}.logo .brand-logo{display:block;width:51px;height:58px;object-fit:contain;flex:none}.brand-name{display:block;line-height:1.05}.brand-name>span{color:#ffd54b}
+.hero-panel{border-color:#d8a80d;box-shadow:inset 0 1px 3px #fff8,0 0 0 1px #70510a,0 16px 25px -15px #0009}.hero h1 em,.guided-copy em{color:#ffd447}.guided-copy .eyebrow{color:#f5c629}
+.button,.contact-note a.button,.floating-wa,.nav-contact{background:linear-gradient(120deg,#9b6800 0%,#e9ae00 18%,#fff1a3 36%,#e9b309 51%,#b47b00 69%,#ffda46 86%,#a46e00 100%);color:#171100;box-shadow:inset 0 1px 1px #fff9,0 4px 12px #0003}
+.button:hover,.floating-wa:hover{background:linear-gradient(120deg,#bc8500,#ffdb49,#fff5bd,#e9b309,#c58a00)}
+.eyebrow,em,.service-copy>span{color:#936800}.top-address svg,.social-link:hover,.nav-strip a:hover{color:#e0aa0a}.service-grid{scrollbar-color:#f0ba0b #ffffff30}.map-caption{border-color:#d3a000}
+.hero .hero-art .hero-iphone{clip-path:none;object-fit:contain}.service-grid .service-image{overflow:visible}
+@media(max-width:900px){.logo .brand-logo{width:45px;height:52px}}
+@media(max-width:600px){.logo{display:flex;width:auto;gap:7px;min-width:0}.logo .brand-logo{width:38px;height:47px;flex:none}.brand-name{font-size:16px}.topbar{height:76px}.nav-strip nav:not(.open){display:none}.floating-wa{background:linear-gradient(120deg,#ae7700,#ffd436,#fff2a0,#d49c00)}}
