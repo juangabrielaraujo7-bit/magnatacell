@@ -70,3 +70,21 @@ input::placeholder{color:#777}
 .services-section .service-image > img{filter:grayscale(1)}
 
 :root{--blue:#bdbdbd;--accent:#bdbdbd;--orange:#bdbdbd}.edicel-wordmark{font-size:29px;letter-spacing:-1.5px}.hero-panel{background:linear-gradient(115deg,#111,#333 55%,#777)}.hero h1 em,.guided-copy em,.guided-copy .eyebrow{color:#ddd}.services-section{background:linear-gradient(145deg,#151515,#373737)}.button,.contact-note a.button,.floating-wa,.nav-contact{background:#d3d3d3;color:#171717}.button:hover,.floating-wa:hover{background:#fff}.eyebrow,em,.service-copy>span{color:#555}.service-grid{scrollbar-color:#bbb #ffffff30}.hero .hero-art .hero-iphone{filter:grayscale(1) drop-shadow(14px 25px 18px #0005)}@media(max-width:600px){.edicel-wordmark{font-size:22px}.hero-panel{background:linear-gradient(135deg,#111,#555)}.services-section{background:linear-gradient(145deg,#151515,#373737)}}
+/* Magnata Cell: preto e branco com detalhes em ouro e prata metálicos. */
+:root{--navy:#101010;--blue:#b28a37;--accent:#c9a556;--orange:#c9a556;--ink:#191919;--muted:#606060}
+.logo{width:235px;gap:10px;white-space:nowrap}.brand-logo{width:51px;height:58px;object-fit:contain;flex-shrink:0}.brand-name{font-weight:800;font-size:22px;letter-spacing:-.8px;color:#fff}.brand-name>span{color:#dfc17b}.brand-name small{font-size:7px;letter-spacing:1.5px;color:#d4d4d4;margin-top:6px}
+.hero-panel{background:linear-gradient(115deg,#101010 0%,#1d1d1d 55%,#514731 100%);border-color:#b49352;box-shadow:inset 2px 2px 3px #fff4,0 12px 0 -5px #3b3323,0 20px 25px -15px #0007}
+.hero h1 em,.guided-copy em,.guided-copy .eyebrow{color:#e4c57e}.hero .eyebrow>span{background:#dfbd73}.hero .text-link{border-color:#c5a252}
+.button,.contact-note a.button,.floating-wa,.nav-contact{color:#17130b;background:linear-gradient(125deg,#9f7a2f 0%,#f3df9e 35%,#c49b4c 63%,#e6cf8c 100%);box-shadow:inset 0 1px 1px #fff9,0 4px 12px #0002}
+.button:hover,.floating-wa:hover{background:linear-gradient(125deg,#c4a058,#fff0ba,#c9a150)}
+.eyebrow,em,.service-copy>span{color:#82601c}.top-address svg,.social-link:hover,.nav-strip a:hover{color:#b28a37}
+.services-section{background:linear-gradient(145deg,#111 0%,#262626 65%,#3c3425 100%)}
+.service-grid .service,.service-grid .service:nth-child(3n+2){background:linear-gradient(130deg,#fff 30%,#fafafa 70%,#f4eddd);border-color:#ddd4c0}.service-grid{scrollbar-color:#d3b46e #ffffff30}.service-controls button{color:#886923;border-color:#d4c59d}.service-controls button:hover:not(:disabled){background:#f9f2df}
+.brand{background:linear-gradient(145deg,#fff 38%,#f9f9f9 75%,#f1e8d5);border-color:#e5dece}.brand:hover{border-color:#b9964c}
+.form-symbol{background:linear-gradient(135deg,#f6ebce,#d3b36d);color:#5b4312}.map-caption{border-color:#c6a454}
+.location-visual{display:grid;grid-template-columns:1fr;gap:18px}.storefront{width:100%;height:300px;object-fit:cover;object-position:center 45%;border-radius:25px;border:1px solid #d4c096;box-shadow:0 8px 0 -3px #d7d7d7}.location-visual .map{min-height:300px}
+.services-section .service-product,.services-section .service-image > img{filter:grayscale(1)}
+@media(max-width:900px){.logo{width:auto}.brand-name{font-size:20px}.brand-logo{width:45px;height:52px}}
+@media(max-width:600px){.logo{width:auto;gap:6px}.brand-logo{width:36px;height:44px}.brand-name{font-size:16px;letter-spacing:-.5px}.brand-name small{font-size:5px;letter-spacing:.8px}.hero-panel{background:linear-gradient(135deg,#101010,#292720 70%,#514731)}.services-section{background:linear-gradient(145deg,#111,#383124)}.floating-wa{background:linear-gradient(125deg,#ad873b,#f3df9e,#c49b4c)}.storefront{height:270px}}
+/* Frisos de prata escovada complementam os pontos dourados. */
+.nav-strip{border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#777,#f5f5f5,#a5a5a5,#fafafa,#777) 1}.map,.form-card{border:1px solid #c3c3c3;box-shadow:inset 0 1px #fff,0 7px 0 -3px #aaa}.brand-logo{filter:drop-shadow(0 2px 3px #0008)}
